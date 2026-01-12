@@ -2,8 +2,15 @@ const express = require("express");
 const router = express.Router();
 const auth = require("../Middleware/authMiddleware");
 
-const { createBlog, getBlogs, getablog, deleteBlog, updateBlog, toggleLike } = require("../controller/blogcontroller");
-
+const {
+    createBlog,
+    getPublicBlogs,
+    getMyBlogs,
+    getablog,
+    deleteBlog,
+    updateBlog,
+    toggleLike
+} = require("../controller/blogcontroller");
 
 /**
  * @swagger
@@ -22,7 +29,21 @@ const { createBlog, getBlogs, getablog, deleteBlog, updateBlog, toggleLike } = r
  *       200:
  *         description: List of all public blogs
  */
-router.get("/public", getBlogs);
+router.get("/public", getPublicBlogs);
+
+/**
+ * @swagger
+ * /blogs/my:
+ *   get:
+ *     summary: Get current user's blogs
+ *     security:
+ *       - bearerAuth: []
+ *     tags: [Blogs]
+ *     responses:
+ *       200:
+ *         description: List of user's blogs
+ */
+router.get("/my", auth, getMyBlogs);
 
 /**
  * @swagger
@@ -48,20 +69,6 @@ router.get("/:id", getablog);
 /**
  * @swagger
  * /blogs:
- *   get:
- *     summary: Get all blogs for the logged-in user
- *     security:
- *       - bearerAuth: []
- *     tags: [Blogs]
- *     responses:
- *       200:
- *         description: List of user's blogs
- */
-router.get("/", auth, getBlogs);
-
-/**
- * @swagger
- * /blogs:
  *   post:
  *     summary: Create a new blog
  *     security:
@@ -80,6 +87,9 @@ router.get("/", auth, getBlogs);
  *               content:
  *                 type: string
  *                 example: This is the content of my first blog
+ *               isPublic:
+ *                 type: boolean
+ *                 example: true
  *     responses:
  *       201:
  *         description: Blog created successfully
@@ -112,6 +122,8 @@ router.post("/", auth, createBlog);
  *                 type: string
  *               content:
  *                 type: string
+ *               isPublic:
+ *                 type: boolean
  *     responses:
  *       200:
  *         description: Blog updated successfully
@@ -139,7 +151,6 @@ router.put("/:id", auth, updateBlog);
  */
 router.delete("/:id", auth, deleteBlog);
 
-// Like / Unlike Blog
 /**
  * @swagger
  * /blogs/{id}/like:

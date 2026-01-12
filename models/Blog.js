@@ -9,6 +9,10 @@ const blogSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+    isPublic: {
+      type: Boolean,
+      default: true,
+    },
     likes: [
       {
         type: mongoose.Schema.Types.ObjectId,
