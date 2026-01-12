@@ -9,7 +9,7 @@ const options = {
       version: "1.0.0",
       description: "REST API documentation for Blog Platform",
     },
-    servers: [{ url: "http://localhost:3100" }],
+    servers: [{ url: "http://localhost:3000" }],
     components: {
       securitySchemes: {
         bearerAuth: {

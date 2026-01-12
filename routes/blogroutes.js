@@ -22,6 +22,27 @@ const { createBlog, getBlogs, getablog, deleteBlog, updateBlog, toggleLike } = r
  *       200:
  *         description: List of all public blogs
  */
+router.get("/public", getBlogs);
+
+/**
+ * @swagger
+ * /blogs/{id}:
+ *   get:
+ *     summary: Get a single blog by ID
+ *     tags: [Blogs]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Blog ID
+ *     responses:
+ *       200:
+ *         description: Blog details
+ *       404:
+ *         description: Blog not found
+ */
 router.get("/:id", getablog);
 
 /**
